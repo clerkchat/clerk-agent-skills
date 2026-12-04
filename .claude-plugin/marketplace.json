@@ -1,0 +1,14 @@
+{
+  "name": "clerk",
+  "owner": { "name": "Clerk Engineering" },
+  "metadata": {
+    "description": "Agent skills shared across Clerk repositories"
+  },
+  "plugins": [
+    {
+      "name": "engineering",
+      "source": "./plugins/engineering",
+      "description": "Shared engineering workflows: PR descriptions and package upgrades"
+    }
+  ]
+}
