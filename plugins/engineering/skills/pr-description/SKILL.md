@@ -74,6 +74,10 @@ diff, not only the commit messages. Note:
 - **Testing is evidence.** List what was run (test files, commands, requests)
   and what was observed. List what was not verified and why. "Tested locally"
   alone is not acceptable.
+- **Manual testing needs visual evidence.** When a change was tested by hand
+  (UI, a flow in the app, a call or message), put a screenshot or screen
+  recording of the result in the Testing section, with a line saying what it
+  shows. For a UI change, show before and after. Upload it as in section 7.
 - Name code by its real identifiers in backticks (`Runs.whereMemoryInWindow`,
   `GET /memory/classifier-tags`).
 - No em dashes. Use a colon, comma, parentheses, or a new sentence.
@@ -90,7 +94,8 @@ diff, not only the commit messages. Note:
 
 ## Testing
 
-<what was run and observed; what was not verified>
+<what was run and observed; screenshots or recordings of manual tests;
+what was not verified>
 
 ## Risks and rollout
 
@@ -116,3 +121,32 @@ gh pr edit <number> --body-file <tmpfile>              # existing PR
 Append any attribution lines your harness or the repository's instructions
 require, at the end of the body. When asked only to draft, show the title and
 body and do not run `gh`.
+
+### Attach screenshots and recordings
+
+`gh` cannot upload attachments, and a cloud session may push only to its own
+branch. So commit the media to the PR branch, link it by that commit's SHA,
+and remove it in the next commit. The PR's net diff stays clean, and the link
+keeps working after merge because GitHub keeps the PR's commits.
+
+```bash
+mkdir -p .pr-evidence
+cp <screenshots> .pr-evidence/          # e.g. from a headless Playwright run
+git add .pr-evidence && git commit -m "Add PR evidence"
+sha=$(git rev-parse HEAD)
+git rm -rq .pr-evidence && git commit -m "Remove PR evidence"
+git push
+```
+
+Then reference each file in the Testing section:
+
+```markdown
+![Settings page after the change](https://github.com/<owner>/<repo>/blob/<sha>/.pr-evidence/settings-after.png?raw=true)
+```
+
+- Prefer PNG screenshots or a short GIF: they render inline. An MP4 shows only
+  as a link.
+- Keep files small (crop to the relevant area, under a few MB each).
+- Never capture secrets, tokens, or real customer data. Use test accounts.
+- If you could not capture evidence for a manual test, say so in the Testing
+  section and tell the user what to attach.
