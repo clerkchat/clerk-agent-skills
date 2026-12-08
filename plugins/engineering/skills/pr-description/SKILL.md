@@ -75,9 +75,11 @@ diff, not only the commit messages. Note:
   and what was observed. List what was not verified and why. "Tested locally"
   alone is not acceptable.
 - **Manual testing needs visual evidence.** When a change was tested by hand
-  (UI, a flow in the app, a call or message), put a screenshot or screen
-  recording of the result in the Testing section, with a line saying what it
-  shows. For a UI change, show before and after. Upload it as in section 7.
+  (UI, a flow in the app, a call or message), put a GIF or screen recording
+  of the result in the Testing section, with a line saying what it shows.
+  Prefer a recording over a screenshot: it shows the flow working, not just
+  its end state. Use a screenshot only for a static result. For a UI change,
+  show before and after. Upload it as in section 7.
 - Name code by its real identifiers in backticks (`Runs.whereMemoryInWindow`,
   `GET /memory/classifier-tags`).
 - No em dashes. Use a colon, comma, parentheses, or a new sentence.
@@ -94,7 +96,7 @@ diff, not only the commit messages. Note:
 
 ## Testing
 
-<what was run and observed; screenshots or recordings of manual tests;
+<what was run and observed; GIFs or recordings (or screenshots) of manual tests;
 what was not verified>
 
 ## Risks and rollout
@@ -144,8 +146,9 @@ Then reference each file in the Testing section:
 ![Settings page after the change](https://github.com/<owner>/<repo>/blob/<sha>/.pr-evidence/settings-after.png?raw=true)
 ```
 
-- Prefer PNG screenshots or a short GIF: they render inline. An MP4 shows only
-  as a link.
+- Prefer a short GIF over a PNG screenshot: both render inline, and a GIF
+  shows the interaction. An MP4 shows only as a link, so convert it to a GIF
+  (for example `ffmpeg -i in.mp4 -vf "fps=10,scale=800:-1" out.gif`).
 - Keep files small (crop to the relevant area, under a few MB each).
 - Never capture secrets, tokens, or real customer data. Use test accounts.
 - If you could not capture evidence for a manual test, say so in the Testing
