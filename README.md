@@ -12,13 +12,20 @@ stay in that repository's `.claude/skills/`.
 
 ### Verification gate
 
-`engineering` ships a `SessionStart` and `Stop` hook,
+`engineering` ships a `PostToolUse` (Bash) and `Stop` hook,
 `hooks/require-verification.sh`, that runs in cloud sessions only
-(`CLAUDE_CODE_REMOTE=true`). When the code changed since the session started,
-committed or not and ignoring `*.md`, it blocks the first stop and asks the
-agent to run the change for real and report the output, following the
-repository's `.claude/skills/run-*/SKILL.md` if it has one. It fires once per
-distinct set of changes. A repository that still has its own
+(`CLAUDE_CODE_REMOTE=true`). It blocks a stop and asks the agent to run the
+change for real and report the output, following the repository's
+`.claude/skills/run-*/SKILL.md` if it has one, when either:
+
+- a `git commit` succeeded since the last verification, in any repository, or
+- the uncommitted code, ignoring `*.md`, differs from what was last verified
+  in any repository the session can reach: the one containing the session's
+  top-level folder, every checkout up to two levels below it, and the one the
+  agent is in when it stops.
+
+It fires once per change, so a turn that changes nothing stops normally. A
+repository that still has its own
 `.claude/hooks/require-verification.sh` keeps using that one, and the plugin's
 copy stands down.
 

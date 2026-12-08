@@ -1,8 +1,9 @@
 {
-  "description": "Verification gate for cloud sessions: blocks the first stop after code changes until the change has been run for real",
+  "description": "Verification gate for cloud sessions: blocks the first stop after code changes or a commit until the change has been run for real",
   "hooks": {
-    "SessionStart": [
+    "PostToolUse": [
       {
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
