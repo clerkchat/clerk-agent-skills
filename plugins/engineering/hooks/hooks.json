@@ -1,0 +1,27 @@
+{
+  "description": "Verification gate for cloud sessions: blocks the first stop after code changes until the change has been run for real",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/require-verification.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}\"/hooks/require-verification.sh",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

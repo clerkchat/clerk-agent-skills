@@ -8,7 +8,7 @@
     {
       "name": "engineering",
       "source": "./plugins/engineering",
-      "description": "Shared engineering workflows: PR descriptions and package upgrades"
+      "description": "Shared engineering workflows: PR descriptions, package upgrades and a verification gate for cloud sessions"
     }
   ]
 }
