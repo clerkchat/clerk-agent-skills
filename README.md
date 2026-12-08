@@ -6,9 +6,21 @@ stay in that repository's `.claude/skills/`.
 
 ## Plugins
 
-| Plugin        | Skills                              |
-| ------------- | ----------------------------------- |
-| `engineering` | `pr-description`, `upgrade-package` |
+| Plugin        | Skills                              | Hooks             |
+| ------------- | ----------------------------------- | ----------------- |
+| `engineering` | `pr-description`, `upgrade-package` | verification gate |
+
+### Verification gate
+
+`engineering` ships a `SessionStart` and `Stop` hook,
+`hooks/require-verification.sh`, that runs in cloud sessions only
+(`CLAUDE_CODE_REMOTE=true`). When the code changed since the session started,
+committed or not and ignoring `*.md`, it blocks the first stop and asks the
+agent to run the change for real and report the output, following the
+repository's `.claude/skills/run-*/SKILL.md` if it has one. It fires once per
+distinct set of changes. A repository that still has its own
+`.claude/hooks/require-verification.sh` keeps using that one, and the plugin's
+copy stands down.
 
 ## Enable in cloud sessions
 
